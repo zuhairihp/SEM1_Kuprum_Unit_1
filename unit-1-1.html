@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Unit 1.1 Arahan Kerja Kuprum</title>
+<meta name="description" content="Unit 1.1: Keperluan kerja fabrikasi tiub kuprum.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--navy:#10283b;--deep:#0a1c2b;--cu:#b8622f;--cu2:#f0b48c;--ink:#10202c;--mut:#4c5d69;--line:#cfd6da;--ok:#157a43;--no:#b3261e;font-size:clamp(16px,.62vw + .95vh,30px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:500 1rem/1.45 Barlow,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:1.75rem}h3{font-size:1.25rem}p{margin:0}
+button{font:600 1rem/1.25 Barlow,Arial,sans-serif;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;min-height:2.9rem;padding:.5rem .9rem;cursor:pointer;touch-action:manipulation;text-align:left}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:4px solid var(--cu2);outline-offset:2px}
+button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+button.go{background:var(--cu);border-color:var(--cu);color:#fff;text-align:center}
+button:active{transform:translateY(2px)}button:disabled{opacity:.4;cursor:default}
+svg{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none}svg text{font-family:Barlow,Arial,sans-serif;font-weight:600}
+[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}.fb{min-height:1.5em;font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}.mut{color:var(--mut)}
+button.ok{background:#e2f3e8;border-color:var(--ok);color:#0c4f2b}button.no{background:#fbe6e4;border-color:var(--no);color:#7c1a14}
+main{flex:1;position:relative;overflow:hidden}
+main>section{position:absolute;inset:0;overflow:auto;display:grid;animation:in .45s ease-out}
+@keyframes in{from{opacity:0;transform:translateX(26px)}}
+.two{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.stage{background:var(--navy) linear-gradient(#ffffff0d 1px,transparent 1px) 0 0/100% 2.4rem;color:#fff;padding:1rem;display:flex;flex-direction:column;gap:.7rem;min-height:0}
+.stage .pic{flex:1;min-height:0}
+.panel{padding:1.4rem 1.6rem;display:flex;flex-direction:column;gap:.9rem;overflow:auto}
+input[type=range]{width:100%;height:3rem;margin:0;accent-color:var(--cu2);cursor:pointer}
+@media(max-width:820px){body{overflow:auto;display:block;height:auto}html{height:auto}main{overflow:visible}main>section{position:static;display:block}.stage .pic{height:58vw;flex:none}.wide{overflow-x:auto}.panel{padding:1.1rem 16px;overflow:visible}h2{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs><linearGradient id="cu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e4a26"/><stop offset=".28" stop-color="#f3bd98"/><stop offset=".6" stop-color="#c77743"/><stop offset="1" stop-color="#6e3518"/></linearGradient><linearGradient id="cv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e4a26"/><stop offset=".3" stop-color="#f3bd98"/><stop offset=".65" stop-color="#c77743"/><stop offset="1" stop-color="#6e3518"/></linearGradient><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b979f"/><stop offset=".3" stop-color="#f2f5f6"/><stop offset="1" stop-color="#6d7a83"/></linearGradient><linearGradient id="sv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b979f"/><stop offset=".3" stop-color="#f2f5f6"/><stop offset="1" stop-color="#6d7a83"/></linearGradient><linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a21"/><stop offset=".3" stop-color="#f6dd8f"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs></svg>
+<style>
+header{display:flex;align-items:stretch;background:var(--deep);color:#fff;gap:.2rem;padding:0 .8rem}
+header nav{flex:1;display:flex;gap:.2rem;overflow-x:auto}
+header button{background:none;border:0;border-radius:0;border-bottom:5px solid transparent;color:#d5e0e7;white-space:nowrap;flex:none;min-height:3.3rem}
+header button[aria-current=true]{color:#fff;border-color:var(--cu2);background:#ffffff14}
+header button .t{display:inline-block;width:1.15em;height:1.15em;border-radius:50%;border:2px solid #8aa0ae;vertical-align:-.2em;margin-right:.45em}
+header button.done .t{background:#37b36c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l4 4 7-8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E");border-color:#37b36c}
+#bForm{color:#fff;border-left:1px solid #ffffff30}
+</style>
+<header><nav id="tabs" aria-label="Bahagian"></nav><button id="bForm">Borang kerja</button><button id="bFull">Skrin penuh</button></header>
+<main>
+
+<section id="arahan" class="cover">
+<style>
+.cover{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);background:var(--navy);color:#fff}
+.cover .l{padding:clamp(1.2rem,4vh,3.4rem) clamp(16px,4vw,5rem);display:flex;flex-direction:column;gap:1.3rem;justify-content:center}
+.cover h1{font-size:clamp(2rem,3.1rem,5.4rem)}
+.cover .r{overflow:hidden;background:#555}.cover .r img{width:100%;height:100%;object-fit:cover;display:block;animation:zoom 9s ease-out both}
+@keyframes zoom{from{transform:scale(1.18) translate(3%,-3%)}}
+.job{background:#fff;color:var(--ink);padding:1.2rem 1.4rem;border-radius:6px;display:grid;gap:.75rem}
+.job dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1.2rem;margin:0}.job dt{color:var(--mut)}.job dd{margin:0;font-weight:700}
+@media(max-width:820px){.cover .r{height:60vw}}
+</style>
+<div class="l"><div><h1>Keperluan kerja fabrikasi tiub kuprum</h1><p style="margin-top:.6rem;color:#cfdce4">Unit 1.1, Kerja Fabrikasi Tiub Kuprum</p></div>
+<div class="job"><h3>Arahan kerja</h3><p>Sediakan tiub kuprum untuk pemasangan satu unit penyaman udara. Tentukan bahan, alat, kelengkapan dan PPE sebelum kerja dimulakan.</p>
+<dl><dt>Tiub</dt><dd>3/8 inci OD, sambungan kembang (flare)</dd><dt>Ujian</dt><dd>Nitrogen dan buih sabun</dd><dt>Status</dt><dd id="stat">Belum disahkan</dd></dl><p class="mut" style="font-size:.85rem">Situasi contoh untuk pembelajaran.</p></div>
+<div><button class="go" id="mula" style="font-size:1.3rem;padding:.8rem 2rem">Mula kerja</button></div></div>
+<div class="r"><img src="img/hero.jpg" alt="Tiub kuprum dengan hujung dikembangkan di sebelah pemotong tiub"></div>
+</section>
+
+<section id="kegunaan" hidden>
+<style>
+#kegunaan{grid-template-rows:auto 1fr auto;background:#fff}
+#kegunaan .top,#kegunaan .bot{padding:1.2rem 1.6rem}
+#uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;min-height:16rem}
+#uses button{border:0;border-radius:0;color:#fff;background:var(--navy);display:flex;flex-direction:column;gap:.7rem;padding:1.4rem;justify-content:flex-start;transition:background .3s}
+#uses button:nth-child(even){background:#18384f}#uses button.no{background:#5a2320}#uses button.ok{background:#8f4a22}
+#uses img{height:clamp(90px,34vh,420px);width:100%;object-fit:contain;background:#fff;border-radius:6px;padding:.4rem}#uses .a img{background:#1c3a55}
+#uses p{font-weight:500;color:#e6eef3}
+@media(max-width:820px){#uses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="top"><h2>Tiub untuk kegunaan mana yang sesuai dengan arahan kerja ini?</h2><p class="mut">Sentuh satu kad. Penerangan muncul selepas dipilih.</p></div>
+<div id="uses"></div><div class="bot"><p class="fb" id="useFb" aria-live="polite"></p></div>
+</section>
+
+<section id="jenis" hidden>
+<style>
+#jenis{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto}
+#jenis .stage+.stage{background-color:#18384f}
+#jenis .bot{grid-column:1/-1;padding:1rem 1.6rem;display:grid;grid-template-columns:1fr auto;gap:.5rem 1.4rem;align-items:center}
+.stage button{color:var(--ink)}.stage button[aria-pressed=true]{background:var(--cu2);border-color:var(--cu2);color:var(--ink)}
+@media(max-width:820px){#jenis .bot{grid-template-columns:1fr}}
+</style>
+<div class="stage"><h2>Ketebalan dinding</h2><div class="row" id="klm"></div><div class="pic"><svg id="ring" viewBox="0 0 600 340" role="img" aria-label="Keratan rentas tiub"></svg></div><p id="klmT" aria-live="polite"></p></div>
+<div class="stage"><h2>Kekerasan: cuba kembangkan hujungnya</h2><div class="row" id="lk"></div><div class="pic"><svg id="lkS" viewBox="150 40 600 380" role="img" aria-label="Ujian mengembangkan tiub"></svg></div><label>Putar pemegang kon<input type="range" id="lkR" min="0" max="100" value="0"></label><p id="lkT" aria-live="polite"></p></div>
+<div class="bot"><h3>Untuk sambungan flare, tiub mana yang dipilih?</h3><div class="row" id="lkQ"></div><p class="fb" id="lkFb" aria-live="polite" style="grid-column:1/-1"></p></div>
+</section>
+
+<section id="saiz" class="two" hidden>
+<div class="stage"><h2>Seret rahang sehingga menyentuh tiub</h2><div class="pic"><svg id="ver" viewBox="0 0 900 545" role="img" aria-label="Angkup vernier mengukur diameter luar tiub"></svg></div><div class="row" id="verB"><button id="verShut">Rapatkan rahang</button><button id="verOpen">Buka rahang</button><button id="verHide" aria-pressed="false">Sembunyikan bacaan</button></div></div>
+<style>
+#szB{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}#szB button{text-align:center;padding:.5rem .2rem;font-size:1.2rem}
+#szT{width:100%;border-collapse:collapse}#szT td{padding:.42rem 0;border-bottom:1px solid var(--line)}#szT td:last-child{text-align:right;font-weight:700;font-size:1.2rem;font-variant-numeric:tabular-nums}
+</style>
+<div class="panel"><h2>Saiz standard tiub lembut penyejukan</h2><div id="szB"></div><table id="szT"><tbody></tbody></table>
+<div><h3>Jangan keliru dengan paip air</h3><p id="szN" style="margin-top:.35rem"></p></div>
+<button class="go" id="szGo">Guna saiz ini untuk arahan kerja</button><p class="fb" id="szFb" aria-live="polite"></p></div>
+</section>
+
+<section id="alat" hidden>
+<style>
+#alat{grid-template-columns:minmax(13rem,.72fr) minmax(0,2fr) minmax(0,.95fr)}
+#toolL{overflow:auto;padding:.6rem 1rem;display:flex;flex-direction:column;gap:.28rem;background:#fff}#toolL h3{font-size:1rem;color:var(--cu);margin-top:.35rem}
+#toolL>*{flex:none}#toolL button{min-height:max(2.4rem,40px);padding:.2rem .8rem}
+#tImg{width:100%;max-height:11rem;object-fit:contain;background:#16364f;border-radius:6px;padding:.5rem}
+.ctl{display:flex;gap:1rem;align-items:center}.ctl button{flex:none;min-width:7.5rem;text-align:center}
+@media(max-width:820px){#toolL{flex-direction:row;overflow-x:auto;align-items:center}#toolL>*{flex:none}#toolL h3{margin:0}}
+</style>
+<div id="toolL"></div>
+<div class="stage"><h2 id="tN"></h2><div class="pic"><svg id="tS" viewBox="0 0 900 460" role="img" aria-labelledby="tN"></svg></div><div class="ctl"><button id="tP">Main semula</button><input type="range" id="tR" min="0" max="1000" value="0" aria-label="Gerakkan demo"></div></div>
+<div class="panel"><img id="tImg" alt=""><h3>Fungsi</h3><p id="tF"></p><h3>Perhatikan</h3><p id="tW"></p><p class="mut" id="tC"></p></div>
+</section>
+
+<section id="urutan" hidden>
+<style>
+#urutan{grid-template-columns:1fr 1.15fr}
+#urutan .panel{background:#fff}#pool{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#pool button{min-height:4.4rem;font-size:1.1rem}
+#seq{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;flex:1;grid-auto-rows:minmax(2.6rem,1fr)}
+#seq li{display:flex;align-items:center;gap:1rem;padding:.2rem 1rem;border:2px dashed #ffffff40;border-radius:8px;font-weight:600}#seq li.on{background:var(--cu);border:2px solid var(--cu);animation:in .3s}
+#seq b{font-size:1.3rem;width:1.4em}
+</style>
+<div class="panel"><h2>Susun urutan kerja sambungan flare</h2><p class="mut">Sentuh langkah yang perlu dibuat seterusnya.</p><div id="pool"></div><p class="fb" id="seqFb" aria-live="polite"></p><div><button id="seqR">Susun semula</button></div></div>
+<div class="stage"><ol id="seq"></ol></div>
+</section>
+
+<section id="kelengkapan" hidden>
+<style>
+#kelengkapan{grid-template-rows:auto minmax(0,1fr) auto}#kelengkapan .top{padding:1rem 1.6rem .8rem}
+#tray{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.5rem;padding:.8rem 1.6rem .3rem}
+#tray button{touch-action:none;text-align:center;padding:.3rem;font-size:.92rem}#tray svg{height:3.9rem;pointer-events:none}
+#fitFb{padding:0 1.6rem .7rem}
+#ghost{position:fixed;width:7rem;height:7rem;margin:-3.5rem 0 0 -3.5rem;pointer-events:none;z-index:9}
+.flow{stroke-dasharray:4 26;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-30}}
+@media(max-width:820px){#tray{grid-template-columns:repeat(3,minmax(0,1fr));padding-inline:16px}#kelengkapan .pic{min-width:760px;height:400px}}
+</style>
+<div class="top"><h2>Lengkapkan litar paip</h2><p class="mut">Seret penyambung ke bulatan yang memerlukannya, atau sentuh penyambung kemudian sentuh bulatan.</p></div>
+<div class="stage wide"><div class="pic"><svg id="cir" viewBox="0 0 1100 440" role="img" aria-label="Litar paip dengan tujuh tempat kosong"></svg></div></div>
+<div><div id="tray"></div><p class="fb" id="fitFb" aria-live="polite"></p></div>
+</section>
+
+<section id="keselamatan" hidden>
+<style>
+#keselamatan{grid-template-columns:1fr 1.25fr}#risk{display:grid;gap:.6rem}#risk button{min-height:4rem}
+#ppe{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;flex:1;min-height:0}#ppe button{background:#0d2233;border-color:#48677c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center}
+#ppe img{flex:1;min-height:0;max-height:26vh;max-width:100%;object-fit:contain;border-radius:6px}#ppe button.ok{background:#17573a}#ppe button.no{background:#6b221d}
+</style>
+<div class="panel"><h2>Kenal pasti bahaya, kemudian pilih PPE</h2><p class="mut">Sentuh satu bahaya, kemudian PPE yang paling utama untuknya.</p><div id="risk"></div><p class="fb" id="ppeFb" aria-live="polite"></p></div>
+<div class="stage"><div id="ppe"></div></div>
+</section>
+
+<section id="kes" class="two" hidden>
+<style>#kesO{display:grid;gap:.7rem}#kesO button{font-size:1.12rem;min-height:4rem}#kes .stage{justify-content:center;padding:2rem clamp(16px,3vw,4rem);gap:1.3rem}#kesQ{font-size:clamp(1.4rem,1.9rem,3.2rem)}#kesN button{min-width:2.9rem;text-align:center}</style>
+<div class="stage"><div class="row" id="kesN"></div><h2 id="kesQ"></h2><p id="kesS" style="color:#d5e0e7;font-size:1.15rem"></p></div>
+<div class="panel" style="justify-content:center"><div id="kesO"></div><p class="fb" id="kesFb" aria-live="polite"></p><button class="go" id="kesX">Kes seterusnya</button></div>
+</section>
+
+<section id="pengesahan" class="two" hidden>
+<style>
+#chk{display:grid;gap:.6rem}#chk button{display:grid;grid-template-columns:2.4rem 1fr;gap:.2rem .9rem;align-items:center;min-height:4.3rem;font-weight:500}#chk i{width:2.3rem;height:2.3rem;border:3px solid var(--line);border-radius:6px;grid-row:span 2}#chk button[aria-pressed=true]{background:#e2f3e8;border-color:var(--ok);color:var(--ink)}#chk button[aria-pressed=true] i{background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10l4 4 8-9' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E");border-color:var(--ok)}#chk b{font-size:1.1rem}
+#sig{width:100%;height:7.5rem;background:#fff;border-radius:6px;touch-action:none;display:block;cursor:crosshair}
+.form{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.2rem;margin:0}.form dt{opacity:.8}.form dd{margin:0;font-weight:700}
+#stamp{font:700 1.6rem/1.15 "Barlow Semi Condensed",sans-serif;color:var(--ok);animation:st .5s cubic-bezier(.2,1.6,.5,1)}@keyframes st{from{transform:scale(2);opacity:0}}
+</style>
+<div class="panel"><h2>Senarai semak pra-fabrikasi</h2><p class="mut">Sentuh setiap langkah selepas disahkan.</p><div id="chk"></div><p id="stamp" hidden>Disahkan. Anda bersedia untuk Amali Kaedah Kerja Fabrikasi.</p></div>
+<div class="stage" style="overflow:auto"><h2>Borang kerja</h2><dl class="form fill"></dl><h3>Tandatangan juruteknik</h3><canvas id="sig" aria-label="Ruang tandatangan"></canvas><div class="row"><button id="sigC">Padam tandatangan</button><button class="go" id="sah" style="color:#fff">Sahkan borang</button></div><p id="sahFb" class="fb" aria-live="polite" style="color:#ffd0c9"></p></div>
+</section>
+</main>
+
+<style>
+footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.55rem 1.6rem;border-top:1px solid var(--line);background:#fff}
+footer button{min-width:9rem;text-align:center}
+#veil{position:fixed;inset:0;background:#0a1c2bb0;display:grid;justify-items:end;z-index:5}#veil>div{background:#fff;width:min(32rem,100%);height:100%;padding:1.6rem;display:flex;flex-direction:column;gap:1.2rem;overflow:auto;animation:in .3s}
+@media(max-width:820px){footer{position:sticky;bottom:0;padding-inline:16px}footer button{min-width:0;flex:none}#where{font-size:.85rem;text-align:center}header{flex-wrap:wrap}header nav{flex:1 0 100%}#bFull{display:none}#bForm{border:0;width:100%;min-height:2.8rem;border-top:1px solid #ffffff30;text-align:center}}
+</style>
+<footer><button id="prev">Kembali</button><span class="mut" id="where"></span><button class="go" id="next">Seterusnya</button></footer>
+<div id="veil" hidden><div role="dialog" aria-label="Borang kerja"><h2>Borang kerja</h2><p class="mut">Borang ini terisi apabila setiap keputusan dibuat.</p><dl class="form fill"></dl><div class="row" style="margin-top:auto"><button class="go" id="vX">Tutup</button><button id="vR">Kosongkan untuk kelas baharu</button></div></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),NS=(a,f)=>a.map(f).join(''),cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seg=(t,a,b)=>{const x=cl((t-a)/(b-a),0,1);return x*x*(3-2*x)};
+const fb=(id,ok,t)=>{const e=$(id);e.textContent=t;e.className='fb '+(ok?'ok':'no')};
+
+/* ---------- keadaan ---------- */
+const KEY='unit11-kerja',blank=()=>({guna:0,keras:0,saiz:0,urut:0,fit:[],ppe:[],kes:{},cek:[],sah:0});
+let S=blank();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}status()};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+
+/* ---------- navigasi ---------- */
+const SC=[['arahan','Arahan kerja'],['kegunaan','Bahan','Kegunaan'],['jenis','Bahan','Jenis dan kekerasan'],['saiz','Bahan','Saiz'],['alat','Peralatan','Demo alat'],['urutan','Peralatan','Urutan kerja'],['kelengkapan','Kelengkapan'],['keselamatan','Keselamatan'],['kes','Kes bengkel'],['pengesahan','Pengesahan']];
+const G=[...new Set(SC.map(s=>s[1]))];
+let cur=0;const shown={};
+$('tabs').innerHTML=NS(G,g=>`<button data-g="${g}"><span class="t"></span>${g}</button>`);
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(SC.findIndex(s=>s[1]===b.dataset.g))};
+function go(i,push=1){cur=cl(i,0,SC.length-1);SC.forEach((s,k)=>$(s[0]).hidden=k!==cur);
+ const s=SC[cur];$('prev').disabled=!cur;$('next').disabled=cur===SC.length-1;$('where').textContent=s[2]?s[1]+': '+s[2]:s[1];
+ for(const b of $('tabs').children){const on=b.dataset.g===s[1];b.setAttribute('aria-current',on);if(on)b.parentNode.scrollLeft=b.offsetLeft-60}
+ stop();shown[s[0]]?.();if(push&&location.hash!=='#'+s[0])location.hash=s[0];if(innerWidth<=820)scrollTo(0,0)}
+addEventListener('hashchange',()=>{const i=SC.findIndex(s=>'#'+s[0]===location.hash);if(i!==cur)go(Math.max(0,i),0)});
+$('prev').onclick=()=>go(cur-1);$('next').onclick=$('mula').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.type==='range')return;if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);if(e.key==='Escape')$('veil').hidden=true});
+$('bFull').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){$('bFull').textContent='Tekan F11'}};
+
+/* ---------- borang ---------- */
+const KN=7;
+function status(){
+ const nk=Object.values(S.kes).length,rows=[['Kegunaan',S.guna&&'Penyejukan (ACR)'],['Kekerasan',S.keras&&'Lembut (annealed)'],['Saiz',S.saiz&&'3/8 inci, OD 9.53 mm'],['Tebal dinding',S.saiz&&'0.81 mm'],['Urutan kerja',S.urut&&'8 langkah, lengkap'],['Kelengkapan',S.fit.length&&S.fit.length+' daripada 7 dipasang'],['PPE',S.ppe.length&&S.ppe.length+' daripada 4 dipadankan'],['Kes bengkel',nk&&nk+' daripada '+KN+' selesai'],['Status',S.sah?'Disahkan':'Belum disahkan']];
+ document.querySelectorAll('.fill').forEach(d=>d.innerHTML=NS(rows,r=>`<dt>${r[0]}</dt><dd>${r[1]||'Belum diisi'}</dd>`));
+ $('stat').textContent=S.sah?'Disahkan':'Belum disahkan';$('stamp').hidden=!S.sah;
+ const done={Bahan:S.guna&&S.keras&&S.saiz,Peralatan:S.urut,Kelengkapan:S.fit.length===7,Keselamatan:S.ppe.length===4,'Kes bengkel':nk===KN,Pengesahan:S.sah,'Arahan kerja':S.sah};
+ for(const b of $('tabs').children)b.classList.toggle('done',!!done[b.dataset.g]);return done}
+$('bForm').onclick=()=>{$('veil').hidden=false;$('vR').textContent='Kosongkan untuk kelas baharu';$('vX').focus()};
+$('vX').onclick=()=>$('veil').hidden=true;$('veil').onclick=e=>{if(e.target===$('veil'))$('veil').hidden=true};
+$('vR').onclick=()=>{if($('vR').textContent[0]==='K'){$('vR').textContent='Pasti? Sentuh sekali lagi';return}S=blank();save();$('veil').hidden=true;drawAll();go(0)};
+
+/* ---------- kegunaan ---------- */
+const USE=[['acr','Penyejukan (ACR)','Sistem penyejukan dan penyamanan udara. Bahagian dalam mesti bersih dan kering, dan tiub menahan tekanan kerja bahan pendingin.','Tepat. Unit penyaman udara memerlukan tiub ACR yang bersih, kering dan tahan tekanan bahan pendingin.'],['air','Paip air (plumbing)','Bekalan air domestik dan komersial, termasuk pemanas air.','Tiub ini untuk air. Bahagian dalamnya tidak dijamin bersih dan kering untuk bahan pendingin.'],['medik','Gas perubatan','Penyaluran gas di hospital. Memerlukan tahap kebersihan tertinggi.','Tiub ini untuk gas hospital, bukan untuk penyaman udara.'],['industri','Industri','Pengilangan berskala besar dan aplikasi khas bertekanan luar biasa.','Tiub ini untuk aplikasi khas kilang. Arahan kerja kita ialah unit penyaman udara.']];
+function useDraw(){$('uses').innerHTML=NS(USE,(u,i)=>`<button data-i="${i}" class="${i?'':'a'} ${S.guna&&!i?'ok':''}"><img src="img/${u[0]}.jpg" alt=""><h3>${u[1]}</h3><p ${S.guna?'':'hidden'}>${u[2]}</p></button>`);S.guna?fb('useFb',1,USE[0][3]):$('useFb').textContent=''}
+$('uses').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;b.querySelector('p').hidden=false;if(!i){S.guna=1;save();useDraw()}else{b.classList.add('no')}fb('useFb',!i,USE[i][3])};
+
+/* ---------- lukisan asas ---------- */
+const DEF='';
+const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" fill="#fff" font-size="22" ${o}>${s}</text>`,R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" ${o}/>`,P=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,C=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" ${o}/>`,Gp=(tr,s)=>`<g transform="${tr}">${s}</g>`;
+const tube=(a,b,y,r)=>R(a,y-r,b-a,2*r,'url(#cu)')+`<ellipse cx="${b}" cy="${y}" rx="${r*.28}" ry="${r}" fill="#4a210d" stroke="#f3bd98" stroke-width="4"/>`;
+
+/* ---------- jenis K L M ---------- */
+const KLM={K:['Hijau','#2c9a57',56,'Jenis K: dinding paling tebal. Menahan tekanan paling tinggi.'],L:['Biru','#3a86d8',38,'Jenis L: dinding sederhana. Standard biasa untuk bahan pendingin dan air.'],M:['Merah','#d8443a',18,'Jenis M: dinding paling nipis. Terhad kepada paip air biasa.']};
+let kl='L',kw=38,kr=0;
+$('klm').innerHTML=NS(Object.keys(KLM),k=>`<button data-k="${k}">Jenis ${k} (${KLM[k][0]})</button>`);
+function ring(){const c=KLM[kl][1],n=9;let s=DEF+C(230,170,145,c)+C(230,170,130,'#c77743')+C(230,170,130,'none','stroke="#f3bd98" stroke-width="3"')+C(230,170,130-kw,'#10283b')+C(230,170,130-kw,'none','stroke="#6e3518" stroke-width="3"');
+ for(let i=0;i<n;i++){const a=i/n*6.283+.35,r=130-kw-10,q=r-26,x=Math.cos(a),y=Math.sin(a);s+=`<path d="M${230+x*q} ${170+y*q}L${230+x*r} ${170+y*r}" stroke="#bfe3f5" stroke-width="5" stroke-linecap="round"/>`}
+ s+=T(230,177,'Tekanan','text-anchor="middle"')+`<path d="M${360-kw} 170H360M${360-kw} 156v28M360 156v28" stroke="#fff" stroke-width="4"/><path d="M${360-kw/2} 170L430 110" stroke="#fff" stroke-width="2"/>`+T(436,106,'Tebal dinding')+T(400,325,'Bukan ikut skala','opacity=".75" font-size="18"');$('ring').innerHTML=s}
+function klDraw(){for(const b of $('klm').children)b.setAttribute('aria-pressed',b.dataset.k===kl);$('klmT').textContent=KLM[kl][3];cancelAnimationFrame(kr);const f=()=>{const g=KLM[kl][2];kw+=(g-kw)*(calm?1:.14);if(Math.abs(g-kw)>.3)kr=requestAnimationFrame(f);else kw=g;ring()};f()}
+$('klm').onclick=e=>{const b=e.target.closest('button');if(b){kl=b.dataset.k;klDraw()}};
+let hard=0;
+$('lk').innerHTML='<button data-h="0">Lembut (annealed)</button><button data-h="1">Keras (drawn)</button>';
+function lkDraw(){const t=+$('lkR').value/100;for(const b of $('lk').children)b.setAttribute('aria-pressed',+b.dataset.h===hard);$('lkS').innerHTML=DEF+flare(t,hard);
+ $('lkT').textContent=t<.05?'Gerakkan peluncur untuk menekan kon ke dalam tiub.':hard?(t>.45?'Tiub keras retak apabila dikembangkan.':'Tiub keras sukar dibentuk...'):(t>.95?'Tiub lembut membentuk 45° tanpa retak dan tanpa haba tambahan.':'Tiub lembut mengikut bentuk kon.')}
+$('lk').onclick=e=>{const b=e.target.closest('button');if(b){hard=+b.dataset.h;$('lkR').value=0;lkDraw()}};$('lkR').oninput=lkDraw;
+$('lkQ').innerHTML='<button data-a="0">Keras (drawn)</button><button data-a="1">Lembut (annealed)</button>';
+$('lkQ').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.a;b.className=ok?'ok':'no';if(ok){S.keras=1;save()}fb('lkFb',ok,ok?'Tepat. Tiub lembut boleh dibengkok, dikembang dan digerumit tanpa haba tambahan.':'Cuba uji di atas: apa yang berlaku kepada tiub keras apabila kon ditekan?')};
+shown.jenis=()=>{klDraw();lkDraw();if(S.keras){$('lkQ').children[1].className='ok'}};
+
+/* ---------- vernier ---------- */
+const SZ=[['1/4',6.35,6,.76,'3/8 inci (9.53 mm)'],['3/8',9.53,10,.81,'1/2 inci (12.70 mm)'],['1/2',12.7,12,.81,'5/8 inci (15.88 mm)'],['5/8',15.88,16,.89,'3/4 inci (19.05 mm)'],['7/8',22.23,22,1.14,'']];
+let sz=0,op=30,hide=0,vr=0;const X0=110,K=12;
+$('szB').innerHTML=NS(SZ,(s,i)=>`<button data-i="${i}">${s[0]}"</button>`);
+function ver(){const s=SZ[sz],v=Math.round(op/.05)*.05,m=Math.floor(v+1e-6),k=Math.round((v-m)/.05),r=s[1]*K/2,x=X0+v*K,cy=386,touch=op-s[1]<.03;
+ let q=DEF+P(`M30 112H${X0}V525L${X0-26} 525L42 300L30 300Z`,'url(#sv)')+R(30,112,840,74,'url(#st)','rx="4"');
+ for(let i=0;i<=60;i++){const a=X0+i*K;q+=`<path d="M${a} 186v-${i%10?i%5?16:25:34}" stroke="#10202c" stroke-width="2"/>`+(i%10?'':`<text x="${a}" y="144" text-anchor="middle" font-size="20" fill="#10202c">${i}</text>`)}
+ q+=C(X0+r,cy,r,'url(#cu)')+C(X0+r,cy,r-s[3]*K,'#2a1409')+`<path d="M${X0} ${cy}H${X0+2*r}" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/>`;
+ q+=`<g id="mv" style="cursor:grab">`+P(`M${x} 240H${x+78}V310L${x+66} 320L${x+26} 525H${x}Z`,'url(#sv)')+R(x-12,186,262,56,'url(#st)','rx="4" stroke="#54626b"')+C(x+214,258,20,'#5b6a74','stroke="#dfe6ea" stroke-width="4"');
+ for(let i=0;i<=20;i++){const a=x+i*.95*K,on=i===k&&!hide&&touch;q+=`<path d="M${a} 186v${i%2?14:22}" stroke="${on?'#d0021b':'#10202c'}" stroke-width="${on?5:2}"/>`+(i%4?'':`<text x="${a}" y="230" text-anchor="middle" font-size="17" fill="#10202c">${i/2}</text>`)}
+ q+=R(x-30,186,310,359,'transparent')+'</g>';
+ const tx=520;q+=T(tx,46,hide?'Baca sendiri: ? mm':`Bacaan: ${v.toFixed(2)} mm`,'font-size="36" style="font-size:36px"')+T(tx,82,hide?'Skala utama + skala vernier':`Skala utama ${m} mm + vernier ${(k*.05).toFixed(2)} mm`,'style="font-size:20px"');
+ q+=T(600,390,touch?'Rahang menyentuh tiub':'Belum menyentuh tiub',`style="font-size:22px;fill:${touch?'#8fe0b0':'#f0b48c'}"`)+T(600,422,'Nilai jadual: '+(hide?'?':s[1].toFixed(2)+' mm'),'style="font-size:20px"')+T(600,452,'Bacaan setiap 0.05 mm','style="font-size:18px" opacity=".8"');
+ $('ver').innerHTML=q}
+function slide(to){cancelAnimationFrame(vr);const f=()=>{op+=(to-op)*(calm?1:.13);if(Math.abs(to-op)<.02)op=to;else vr=requestAnimationFrame(f);ver()};f()}
+function szDraw(anim=1){const s=SZ[sz];[...$('szB').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===sz));
+ $('szT').tBodies[0].innerHTML=NS([['Diameter luar (OD)',s[1].toFixed(2)+' mm'],['Sebutan bengkel',s[2]+' mm'+(sz===4?' (pemanas air)':'')],['Tebal dinding',s[3].toFixed(2)+' mm'],['Diameter dalam (OD tolak 2 × tebal)',(s[1]-2*s[3]).toFixed(2)+' mm']],r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`);
+ $('szT').style.visibility=hide?'hidden':'';
+ $('szN').textContent='Tiub penyejukan dinamakan mengikut OD sebenar. Paip air jenis K, L dan M mempunyai OD 1/8 inci lebih besar daripada namanya. '+(s[4]?`Contoh: paip air "${s[0]} inci" sebenarnya ber-OD ${s[4]}.`:'Semak OD dengan vernier, jangan ikut nama sahaja.');
+ if(anim){op=Math.max(op,30);slide(30)}else ver()}
+$('szB').onclick=e=>{const b=e.target.closest('button');if(b){sz=+b.dataset.i;$('szFb').textContent='';szDraw()}};
+$('verShut').onclick=()=>slide(SZ[sz][1]);$('verOpen').onclick=()=>slide(30);
+$('verHide').onclick=e=>{hide=+!hide;e.target.setAttribute('aria-pressed',!!hide);e.target.textContent=hide?'Tunjukkan bacaan':'Sembunyikan bacaan';szDraw(0)};
+let vd=null;const vx=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('ver').getScreenCTM().inverse());return p.x/K};
+$('ver').style.touchAction='pan-y';
+$('ver').onpointerdown=e=>{if(!e.target.closest('#mv'))return;cancelAnimationFrame(vr);vd=vx(e)-op;$('ver').setPointerCapture(e.pointerId)};
+$('ver').onpointermove=e=>{if(vd!=null){op=cl(vx(e)-vd,SZ[sz][1],34);ver()}};$('ver').onpointerup=$('ver').onpointercancel=()=>vd=null;
+$('szGo').onclick=()=>{const ok=sz===1;if(ok){S.saiz=1;save()}fb('szFb',ok,ok?'Tepat. Tiub 3/8 inci: OD 9.53 mm, tebal 0.81 mm.':`Arahan kerja meminta 3/8 inci OD, bukan ${SZ[sz][0]} inci.`)};
+shown.saiz=()=>szDraw(0);
+
+/* ---------- demo alat, t dari 0 ke 1 ---------- */
+function flare(t,h=0){const a=(h?Math.min(t,.72):t)*Math.PI/4,r=52,L=62,yb=250,x=450,w=16,ex=r+L*Math.sin(a),ey=yb-L*Math.cos(a),tip=ey+ex-(1-seg(t,0,.05))*50,deg=Math.round(a*57.3);
+ const wall=s=>{const q=(d,y)=>`${x+s*d} ${y}`;return P(`M${q(r,420)}L${q(r,yb)}L${q(ex,ey)}L${q(ex+w*Math.cos(a),ey+w*Math.sin(a))}L${q(r+w,yb+6)}L${q(r+w,420)}Z`,'#c77743','stroke="#f3bd98" stroke-width="2"')};
+ let s=R(210,yb+6,x-r-w-210,96,'url(#st)')+R(x+r+w,yb+6,690-x-r-w,96,'url(#st)')+wall(1)+wall(-1);
+ const cw=124;s+=P(`M${x} ${tip}L${x-cw} ${tip-cw}H${x+cw}Z`,'url(#sv)')+R(x-24,tip-cw-90,48,90,'url(#sv)')+NS([0,1,2,3,4],i=>`<path d="M${x-24} ${tip-cw-80+i*17+(t*60%17)}l48 -8" stroke="#6d7a83" stroke-width="3"/>`);
+ if(h&&t>.45)s+=NS([-1,1],k=>{const n=seg(t,.45,.8);return`<path d="M${x+k*(ex+6)} ${ey+6}l${-k*9*n} ${20*n}l${k*12*n} ${14*n}l${-k*10*n} ${22*n}" stroke="#ff3b2f" stroke-width="7" fill="none" stroke-linejoin="round"/>`})+T(610,200,'Retak','style="fill:#ff9d94;font-size:28px"');
+ else s+=T(610,200,deg+'°','style="font-size:44px"');return s+T(222,yb+62,'Blok','style="fill:#10202c"')}
+const nut=(x,y,ph=0)=>R(x,y-62,84,124,'url(#br)','rx="6"')+NS([0,1,2],i=>{const p=((i*41+ph)%124+124)%124;return`<path d="M${x+3} ${y-62+p}h78" stroke="#6b4d12" stroke-width="3"/>`})+P(`M${x+84} ${y-46}l34 18v56l-34 18z`,'url(#br)');
+const joint=(g,ph)=>R(130,190,170,80,'url(#br)')+R(170,170,60,120,'url(#br)','rx="5"')+NS([0,1,2,3,4,5],i=>`<path d="M${240+i*10} 190v80" stroke="#6b4d12" stroke-width="3"/>`)+P('M300 190l26 26v28l-26 26z','url(#br)')+P(`M${322+g} 184l28 24H850v44H${350+g}l-28 24z`,'url(#cu)')+nut(290+g*1.5,230,ph);
+const dots=(n,f)=>NS([...Array(n).keys()],f);
+const TOOL=[
+{id:'ukur',f:1,s:'Pita ukur, pembaris',n:'Pita ukur dan pembaris besi',img:'',F:'Mengukur panjang tiub dengan ketepatan milimeter sebelum pemotongan.',W:'Baca skala dari atas secara tegak lurus supaya tiada ralat paralaks. Ukur dua kali, potong sekali.',
+ d:t=>{const m=seg(t,.3,.95)*250,x=130+m*2.2;let s=tube(130,820,170,44)+Gp(`translate(0 ${(1-seg(t,0,.25))*120})`,R(130,235,680,86,'url(#st)','rx="3"')+dots(61,i=>`<path d="M${130+i*11} 235v${i%2?18:32}" stroke="#10202c" stroke-width="2"/>`+(i%2?'':i%4?'':`<text x="${130+i*11+(i?0:8)}" y="292" font-size="19" fill="#10202c" text-anchor="middle">${i*5}</text>`)));
+  return s+`<path d="M${x} 105V345" stroke="#ff6a4d" stroke-width="4"/>`+T(x,92,Math.round(m)+' mm','text-anchor="middle" style="font-size:34px"')+T(130,400,'Skala dalam milimeter, sifar pada hujung tiub')}},
+{id:'garit',f:1,n:'Penggarit (scriber)',img:'garit',F:'Menanda kedudukan potongan atau bengkokan pada permukaan licin kuprum.',W:'Tanda dengan garisan halus. Garisan yang terlalu dalam melemahkan dinding tiub di tempat bengkokan.',
+ d:t=>{const y=150+seg(t,.2,.85)*160;return tube(100,790,230,80)+`<path d="M470 150Q492 ${150+(y-150)/2} 470 ${y}" stroke="#2a1409" stroke-width="5" fill="none"/>`+Gp(`translate(${470+(1-seg(t,0,.2))*120+Math.sin((y-150)/160*3.14)*11} ${y-(1-seg(t,0,.2))*60+seg(t,.88,1)*40}) rotate(-38)`,P('M0 0L46 -9V9Z','url(#st)')+R(46,-13,220,26,'url(#st)','rx="5"')+dots(12,i=>`<path d="M${70+i*9} -13l8 26" stroke="#6d7a83" stroke-width="2"/>`))+T(470,372,'250 mm dari hujung','text-anchor="middle"')}},
+{id:'potong',f:1,n:'Pemotong tiub (tube cutter)',img:'potong',F:'Memotong tiub supaya hujungnya bersudut tepat 90° tanpa menyerpih.',W:'Ketatkan tombol sedikit demi sedikit pada setiap pusingan. Tekanan berlebihan mengemikkan tiub.',
+ d:t=>{const a=t*1440,dep=seg(t,.08,.92)*24,r=92,cx=450,cy=230;return C(cx,cy,r,'#c77743','stroke="#f3bd98" stroke-width="3"')+C(cx,cy,r-22,'#10283b')+C(cx,cy,r-dep/2,'none',`stroke="#2a1409" stroke-width="${dep}" stroke-dasharray="${t<.02?0:900}" opacity=".85"`)+
+  Gp(`rotate(${a} ${cx} ${cy})`,P(`M${cx-160} ${cy-46}h-40v92h40c0 95 60 130 160 130s170 -20 176 -100l-44 -8c-10 44 -50 60 -126 60s-126 -20 -126 -82z`,'#b7352b','stroke="#e8786c" stroke-width="3"')+C(cx+84,cy+92,30,'url(#st)')+C(cx+20,cy+124,30,'url(#st)')+C(cx-r-34+dep,cy,36,'url(#sv)','stroke="#46545d" stroke-width="3"')+C(cx-r-34+dep,cy,8,'#10202c')+R(cx-272+dep,cy-15,76,30,'url(#st)')+R(cx-300+dep,cy-34,44,68,'url(#st)','rx="8"'))+T(690,60,t>.93?'Terpotong 90°':'Pusingan '+Math.ceil(t*4||1),'style="font-size:28px"')+T(30,40,'Pandangan dari hujung tiub')}},
+{id:'lulas',f:1,n:'Pelulas (reamer)',img:'lulas',F:'Mengikis gerigis (burr) tajam di hujung dalam tiub selepas pemotongan.',W:'Hadapkan hujung tiub ke bawah supaya serpihan jatuh keluar, bukan masuk ke dalam sistem.',
+ d:t=>{const b=1-seg(t,.3,.88),x=300,w=30,ty=250;const inn=seg(t,.05,.28)-seg(t,.92,1),wg=Math.sin(t*46)*10*(inn>.9);let s=R(x,20,w,ty-20,'#c77743')+R(x+170,20,w,ty-20,'#c77743')+R(x+w,20,140,ty-20,'#2a1409')+P(`M${x+w} ${ty-34}l${34*b} 26l${-34*b} 8z`,'#ffb38a')+P(`M${x+170} ${ty-34}l${-34*b} 26l${34*b} 8z`,'#ffb38a');
+  s+=dots(9,i=>{const q=cl((t-.34-i*.055)/.25,0,1);return q>0&&q<1?P(`M${340+i*13} ${ty+q*170}l10 4l-6 7z`,'#f3bd98'):''});
+  s+=Gp(`translate(${385+wg} ${ty+120-inn*130})`,P('M-26 0C-60 -34 -10 -66 22 -42L8 -30C-10 -40 -24 -22 -4 -4Z','url(#st)')+R(-22,0,26,46,'url(#sv)')+R(-32,46,46,150,'#3f6585','rx="8"')+dots(6,i=>`<path d="M-32 ${66+i*14}h46" stroke="#24435d" stroke-width="3"/>`));
+  return s+T(560,130,b>.05?'Gerigis masih ada':'Hujung licin','style="font-size:30px"')+T(560,166,'Hujung tiub ke bawah')}},
+{id:'gerumit',f:2,n:'Alat gerumit (swaging tool)',img:'gerumit',F:'Membesarkan hujung tiub secara sekata supaya tiub bersaiz sama boleh dimasukkan untuk cantuman.',W:'Kedalaman gerumit lazimnya lebih kurang sama dengan diameter luar tiub.',
+ d:t=>{const p=seg(t,.05,.5),bk=seg(t,.52,.66),en=seg(t,.7,.98),e=26*seg(p,.15,.3),fx=600-p*170,y=220,r=54,w=24;
+  const wl=s=>p<.02?P(`M90 ${y+s*r}H600V${y+s*(r+w)}H90Z`,'#c77743','stroke="#f3bd98" stroke-width="2"'):P(`M90 ${y+s*r}H${fx-26}L${fx} ${y+s*(r+e)}H600V${y+s*(r+w+e)}H${fx}L${fx-26} ${y+s*(r+w)}H90Z`,'#c77743','stroke="#f3bd98" stroke-width="2"');
+  const px=fx-40+bk*430;let s=R(90,y-r,510,2*r,'#2a1409')+wl(1)+wl(-1);if(t<.69)s+=P(`M${px} ${y-40}L${px+40} ${y-r-24}H${px+250}V${y+r+24}H${px+40}L${px} ${y+40}Z`,'url(#st)');else{const ix=880-en*(880-fx-4);s+=R(ix,y-r-w+1,880-ix,2*(r+w)-2,'url(#cu)')}
+  return s+T(90,400,t<.5?'Penebuk membesarkan hujung':t<.69?'Penebuk ditarik keluar':'Tiub kedua bersaiz sama masuk dengan padat')}},
+{id:'kembang',f:2,s:'Pengembang (flare)',n:'Blok dan kon pengembang (flaring tool)',img:'kembang',F:'Membentuk hujung tiub bersudut 45° untuk memasang nat kembang tanpa kebocoran.',W:'Masukkan nat kembang ke tiub sebelum mengembang. Selepas dikembang, nat tidak boleh dimasukkan lagi.',d:t=>flare(t)},
+{id:'bengkok',f:2,n:'Pembengkok tiub (tube bender)',img:'bengkok',F:'Membengkok tiub ke pelbagai sudut dengan jejari yang tepat tanpa kemik atau leper.',W:'Padankan saiz pembengkok dengan OD tiub. Lebihkan sedikit sudut kerana tiub melentur balik sedikit.',
+ d:t=>{const a=seg(t,.05,.95)*Math.PI/2,cx=400,cy=250,r=112,ex=cx+r*Math.sin(a),ey=cy-r*Math.cos(a),L=260,fx=ex+L*Math.cos(a),fy=ey+L*Math.sin(a);const d=`M80 ${cy-r}H${cx}A${r} ${r} 0 0 1 ${ex} ${ey}L${fx} ${Math.min(fy,452)}`,sk=(c,w,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${o}/>`;
+  let s=C(cx,cy,r-20,'url(#st)')+dots(7,i=>{const q=i*15*Math.PI/180;return`<path d="M${cx+80*Math.sin(q)} ${cy-80*Math.cos(q)}L${cx+64*Math.sin(q)} ${cy-64*Math.cos(q)}" stroke="#10202c" stroke-width="3"/>`})+`<path d="M${cx} ${cy}L${cx+76*Math.sin(a)} ${cy-76*Math.cos(a)}" stroke="#b3261e" stroke-width="6"/>`+sk('#6e3518',42)+sk('#c77743',34)+sk('#f3bd98',9,'opacity=".85"');
+  s+=Gp(`rotate(${a*57.3} ${cx} ${cy})`,R(cx+20,cy-r-48,70,26,'url(#st)','rx="6"')+`<path d="M${cx+50} ${cy-r-48}L${cx+200} ${cy-r-78}" stroke="#aab5bc" stroke-width="17" stroke-linecap="round"/>`)+C(cx,cy,14,'#46545d');
+  return s+T(640,60,Math.round(a*57.3)+'°','style="font-size:48px"')+T(80,410,'Tiub mengikut alur, bulatnya kekal')}},
+{id:'kapit',f:2,n:'Playar kapit (pinch-off tool)',img:'kapit',F:'Memipihkan badan tiub untuk menutup aliran buat sementara sebelum pateri kekal.',W:'Kapitan hanya penutup sementara. Tutupan kekal tetap memerlukan pateri.',
+ d:t=>{const p=seg(t,.15,.7),h=52*(1-p),y=225,q=`M80 ${y-52}H350C410 ${y-52} 410 ${y-h} 450 ${y-h}S490 ${y-52} 550 ${y-52}H820`,z=`M820 ${y+52}H550C490 ${y+52} 490 ${y+h} 450 ${y+h}S410 ${y+52} 350 ${y+52}H80Z`;let s=P(q+z.replace('M','L'),'#2a1409','stroke="#c77743" stroke-width="20" stroke-linejoin="round"');
+  s+=dots(16,i=>{const run=(i*47+Math.min(t,.6)*1500)%720;const x=90+run;if(p>.9&&x>420)return'';return Math.abs(x-450)<70&&p>.35?C(x,y,9*(1-p),'#7fd0f2'):C(x,y+((i*29)%62-31),9,'#7fd0f2')});
+  const g=(1-p)*90;s+=P(`M412 ${y-h-12-g*.35}h76l24 -110h-124z`,'url(#sv)')+P(`M412 ${y+h+12+g*.35}h76l24 110h-124z`,'url(#sv)');return s+T(80,60,p>.95?'Aliran tertutup':'Bahan pendingin masih mengalir','style="font-size:28px"')}},
+{id:'spanar',f:3,n:'Spanar boleh laras (wrench)',img:'spanar',F:'Mengetatkan nat kembang pada tork yang sesuai tanpa merosakkan bebenang.',W:'Guna dua spanar: satu menahan badan penyambung, satu memusing nat. Ikut nilai tork pengilang.',
+ d:t=>{const g=(1-seg(t,.05,.6))*120,a=t*Math.PI*6,k=seg(t,.55,.95),x=332+g*1.5;let s=joint(g,t*620);const len=Math.cos(a)*165;s+=`<path d="M${x} 230V${230-len}" stroke="#dfe6ea" stroke-width="32" stroke-linecap="round"/><path d="M200 230V400" stroke="#9aa7af" stroke-width="32" stroke-linecap="round"/>`+T(228,404,'Spanar penahan');
+  s+=T(620,340,'Tork')+R(620,352,230,26,'#ffffff30','rx="5"')+R(780,352,40,26,'#37b36c')+R(620+k*180-3,344,7,42,'#fff')+T(620,414,k>.9?'Sesuai dan selamat':'Belum cukup ketat');return s}},
+{id:'nitrogen',f:3,s:'Nitrogen, pengatur',n:'Silinder nitrogen dan pengatur',img:'nitrogen',F:'Membekalkan gas lengai bertekanan selamat untuk menyingkirkan oksigen dan menguji integriti sistem.',W:'Sentiasa guna pengatur. Baca label silinder, jangan bergantung pada warna. Jangan sekali-kali guna oksigen untuk ujian tekanan kerana boleh meletup apabila bertemu minyak.',
+ d:t=>{const p=seg(t,.08,.55),q=seg(t,.6,.95),ga=(x,v,n)=>C(x,96,50,'#fff','stroke="#a98532" stroke-width="8"')+dots(7,i=>{const a=(-120+i*40)/57.3;return`<path d="M${x+40*Math.sin(a)} ${96-40*Math.cos(a)}L${x+32*Math.sin(a)} ${96-32*Math.cos(a)}" stroke="#10202c" stroke-width="3"/>`})+Gp(`rotate(${-120+v*240} ${x} 96)`,`<path d="M${x} 104V64" stroke="#b3261e" stroke-width="5"/>`)+T(x,28,n,'text-anchor="middle" style="font-size:18px"');
+  let s=R(70,150,130,290,'url(#sv)','rx="34"')+R(118,112,34,46,'url(#br)')+R(70,250,130,60,'#fff')+T(135,276,'NITROGEN','text-anchor="middle" style="fill:#10202c;font-size:20px"')+T(135,300,'N₂','text-anchor="middle" style="fill:#10202c;font-size:20px"')+R(150,122,140,22,'url(#br)')+ga(270,.8-.05*t,'Silinder')+ga(400,q*.55,'Tekanan keluar')+R(270,140,130,20,'url(#br)')+C(335,160,34,'url(#br)');
+  s+=`<path d="M335 194V300H400" stroke="#2b3a45" stroke-width="18" fill="none"/>`+R(400,262,440,76,'#2a1409','stroke="#c77743" stroke-width="14"');
+  s+=dots(20,i=>{const x=415+i*21,front=415+p*440;return C(x+(x<front?0:0),283+(i*53)%37,8,x<front?'#7fd0f2':'#ff8a5c')});if(q>0)s+=R(834,250,18,100,'url(#st)');
+  return s+T(400,390,q>0?'Hujung ditutup, tekanan dinaikkan':'Nitrogen menolak udara dan oksigen keluar')+C(410,418,8,'#7fd0f2')+T(428,425,'nitrogen','style="font-size:19px"')+C(530,418,8,'#ff8a5c')+T(548,425,'udara','style="font-size:19px"')}},
+{id:'buih',f:3,n:'Botol buih sabun',img:'buih',F:'Disapu pada sambungan bertekanan nitrogen. Buih menunjukkan lokasi kebocoran mikro.',W:'Jika buih muncul, lepaskan tekanan dahulu, barulah baiki sambungan dan uji semula.',
+ d:t=>{const w=seg(t,.05,.4),b=seg(t,.45,1);let s=joint(0,0)+R(280,164,w*160,14,'#cdeefa','rx="7" opacity=".75"')+R(280,286,w*160,12,'#cdeefa','rx="6" opacity=".6"');
+  if(t<.43)s+=Gp(`translate(${290+w*150} 168) rotate(-32)`,P('M0 0l44 -10v20z','#fff')+R(44,-20,34,40,'#fff')+R(78,-38,170,76,'#d9eef8','rx="20" opacity=".9"'));
+  s+=dots(13,i=>{const r=b*(12+(i*7)%19)*cl(b*13-i,0,1);return C(406+((i*31)%74)-28,166-((i*17)%62)*b,r,'#e9f8ff','fill-opacity=".45" stroke="#fff" stroke-width="3"')});
+  return s+T(520,110,b>.25?'Buih: ada bocor di sini':t<.43?'Sapu larutan pada sambungan':'Perhatikan...','style="font-size:25px"')+T(130,400,'Sambungan sedang bertekanan nitrogen')}}];
+const FA={1:'Ukur, tanda, potong',2:'Bentuk, kembang',3:'Ikat, uji'};
+let tl=0,tt=0,raf=0,seen=new Set;
+$('toolL').innerHTML=NS([1,2,3],f=>`<h3>${FA[f]}</h3>`+NS(TOOL,(x,i)=>x.f===f?`<button data-i="${i}">${x.s||x.n.replace(/ \(.*/,'')}</button>`:''));
+function stop(){cancelAnimationFrame(raf);raf=0}
+function frame(){$('tS').innerHTML=DEF+TOOL[tl].d(tt);$('tR').value=tt*1000;$('tP').textContent=raf?'Jeda':tt>=1?'Main semula':'Main'}
+function play(){stop();if(tt>=1)tt=0;if(calm){tt=1;return frame()}let l=performance.now();const f=n=>{tt=Math.min(1,tt+(n-l)/6500);l=n;raf=tt<1?requestAnimationFrame(f):0;frame()};raf=requestAnimationFrame(f);frame()}
+function tool(i){tl=i;tt=0;const x=TOOL[i];seen.add(i);for(const b of $('toolL').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.i===i);$('tN').textContent=x.n;$('tF').textContent=x.F;$('tW').textContent=x.W;$('tImg').hidden=!x.img;if(x.img){$('tImg').src='img/'+x.img+'.jpg';$('tImg').alt=x.n}$('tC').textContent=seen.size+' daripada '+TOOL.length+' alat telah dilihat';play()}
+$('toolL').onclick=e=>{const b=e.target.closest('button');if(b)tool(+b.dataset.i)};
+$('tP').onclick=()=>{if(raf){stop();frame()}else play()};$('tR').oninput=e=>{stop();tt=e.target.value/1000;$('tS').innerHTML=DEF+TOOL[tl].d(tt);$('tP').textContent=tt>=1?'Main semula':'Main'};
+shown.alat=()=>tool(tl);
+
+/* ---------- urutan ---------- */
+const SEQ=[['Ukur panjang tiub','Mulakan dengan ukuran. Tanpa ukuran, tiada tempat untuk ditanda.'],['Tanda kedudukan potongan','Tiub sudah diukur. Tanda dahulu supaya potongan tidak lari.'],['Potong dengan pemotong tiub','Tiub belum dipotong, jadi hujungnya belum boleh dikerjakan.'],['Lulas gerigis di hujung dalam','Selepas dipotong, gerigis tajam masih ada di hujung tiub.'],['Masukkan nat kembang ke tiub','Fikirkan: apa yang tidak boleh dimasukkan lagi selepas hujung tiub dikembangkan?'],['Kembangkan hujung 45°','Hujung tiub mesti dikembangkan sebelum boleh diikat.'],['Ketatkan nat dengan spanar','Sambungan mesti diketatkan sebelum diberi tekanan.'],['Uji dengan nitrogen dan buih sabun','']];
+const MIX=[5,2,7,0,4,6,1,3];let sq=0;
+function seqDraw(){$('pool').innerHTML=NS(MIX,i=>`<button data-i="${i}" ${i<sq?'disabled':''}>${SEQ[i][0]}</button>`);$('seq').innerHTML=NS(SEQ,(s,i)=>`<li class="${i<sq?'on':''}"><b>${i+1}</b>${i<sq?s[0]:''}</li>`)}
+$('pool').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(+b.dataset.i===sq){sq++;seqDraw();if(sq===8){S.urut=1;save();fb('seqFb',1,'Lengkap. Inilah urutan kerja untuk amali nanti.')}else fb('seqFb',1,'Betul. Apa langkah seterusnya?')}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),900);fb('seqFb',0,'Belum lagi. '+SEQ[sq][1])}};
+$('seqR').onclick=()=>{sq=0;$('seqFb').textContent='';seqDraw()};
+
+/* ---------- kelengkapan ---------- */
+const cu=(d,w)=>`<path d="${d}" fill="none" stroke="#6e3518" stroke-width="${w}"/><path d="${d}" fill="none" stroke="#c77743" stroke-width="${w-7}"/><path d="${d}" fill="none" stroke="#f3bd98" stroke-width="${w/5}"/>`;
+const FIT={
+lurus:['Penyambung lurus',cu('M-34 0H34',44)+R(-3,-24,6,48,'#6e3518')],
+siku:['Siku 90°',cu('M-34 0H-8Q0 0 0 8V34',44)],
+tee:['Tee',cu('M-36 0H36',44)+cu('M0 10V38',44)],
+penurun:['Penurun saiz',P('M-23 -36H23V-6L13 12V36H-13V12L-23 -6Z','url(#cv)','stroke="#6e3518" stroke-width="3"')],
+nat:['Nat kembang dan union',R(-26,-38,52,30,'url(#br)','rx="4" stroke="#6b4d12" stroke-width="2"')+R(-17,-8,34,16,'#a98532')+R(-26,8,52,30,'url(#br)','rx="4" stroke="#6b4d12" stroke-width="2"')],
+penutup:['Penutup (cap)',P('M-21 -24H21V14Q21 24 10 24H-10Q-21 24 -21 14Z','url(#cv)','stroke="#6e3518" stroke-width="3"')],
+pengapit:['Pengapit (clamp)',P('M-46 -34H46V-22H26V22Q26 32 14 32H-14Q-26 32 -26 22V-22H-46Z','url(#sv)','stroke="#46545d" stroke-width="3"')+C(-37,-28,4,'#10202c')+C(37,-28,4,'#10202c')]};
+const SL=[['lurus',210,110,['Sambung dua tiub','bersaiz sama'],210,178,'Coupling menyambung dua paip berdimensi sama.'],['tee',430,110,['Cipta cabang','aliran baharu'],430,42,'Tee membahagi atau mencipta cabang aliran baharu.'],['pengapit',640,110,['Sokong paip','pada dinding'],640,178,'Clamp menyokong paip pada struktur dinding.'],['siku',850,110,['Tukar arah','laluan 90°'],910,82,'Elbow mengubah arah laluan paip dengan rintangan minimum.'],['penurun',430,235,['Kecilkan','diameter tiub'],490,230,'Reducer memberi transisi lancar antara dua diameter.'],['penutup',430,372,['Tutup hujung','litar mati'],490,368,'Cap menutup litar mati.'],['nat',850,260,['Boleh dibuka dan','diikat semula'],910,255,'Flare nut dan union membentuk sambungan mekanikal yang boleh dibuka semula.']];
+const ORD=['penutup','tee','nat','lurus','pengapit','penurun','siku'];let pick='';
+function cirDraw(){const full=S.fit.length===7;let s=DEF+cu('M40 110H850V400',30)+cu('M430 110V235',30)+cu('M430 235V372',18)+R(770,392,160,44,'#fff','rx="6"')+T(850,421,'Unit penyaman','text-anchor="middle" style="fill:#10202c;font-size:18px"');
+ if(full)s+=`<path class="flow" d="M40 110H850V390M430 110V350" fill="none" stroke="#bff0ff" stroke-width="8" stroke-linecap="round"/>`;
+ s+=NS(SL,q=>{const on=S.fit.includes(q[0]),an=q[4]>q[1]?'start':'middle';return`<g data-s="${q[0]}" style="cursor:pointer">`+(on?Gp(`translate(${q[1]} ${q[2]}) scale(1.05)`,FIT[q[0]][1]):C(q[1],q[2],37,'#10283b',`stroke="${pick?'#fff':'#f0b48c'}" stroke-width="4" stroke-dasharray="9 7"`)+T(q[1],q[2]+10,'?','text-anchor="middle" style="font-size:30px"'))+NS(q[3],(l,i)=>T(q[4],q[5]+i*22,on&&!i?FIT[q[0]][0]:on?'':l,`text-anchor="${an}" style="font-size:19px"`))+'</g>'});
+ if(full)s+=`<path class="flow" d="M40 110H850V390" fill="none" stroke="#bff0ff" stroke-width="6" stroke-linecap="round" opacity=".8"/>`;$('cir').innerHTML=s;
+ $('tray').innerHTML=NS(ORD,k=>`<button data-k="${k}" aria-pressed="${pick===k}" ${S.fit.includes(k)?'disabled':''}><svg viewBox="-60 -44 120 88">${DEF+FIT[k][1]}</svg>${FIT[k][0]}</button>`)}
+function put(k,s){const q=SL.find(x=>x[0]===s);if(!q||S.fit.includes(s))return;if(k===s){S.fit.push(k);pick='';save();fb('fitFb',1,S.fit.length===7?'Litar lengkap dan bahan pendingin mengalir.':q[6])}else{pick='';fb('fitFb',0,`${FIT[k][0]} tidak sesuai di sini. Tempat ini perlu: ${q[3].join(' ').toLowerCase()}.`)}cirDraw()}
+$('cir').onclick=e=>{const g=e.target.closest('[data-s]');if(g&&pick)put(pick,g.dataset.s);else if(g&&!S.fit.includes(g.dataset.s))fb('fitFb',0,'Pilih penyambung di bawah dahulu.')};
+let dg=null;
+$('tray').onpointerdown=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;dg={k:b.dataset.k,x:e.clientX,y:e.clientY,g:null};e.preventDefault()};
+addEventListener('pointermove',e=>{if(!dg)return;if(!dg.g&&Math.hypot(e.clientX-dg.x,e.clientY-dg.y)>8){dg.g=document.createElement('div');dg.g.id='ghost';dg.g.innerHTML=`<svg viewBox="-60 -60 120 120">${DEF+FIT[dg.k][1]}</svg>`;document.body.append(dg.g)}if(dg.g){dg.g.style.left=e.clientX+'px';dg.g.style.top=e.clientY+'px'}});
+const drop=e=>{if(!dg)return;const d=dg;dg=null;if(!d.g){pick=pick===d.k?'':d.k;cirDraw();return}d.g.remove();if(e.type==='pointercancel')return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('cir').getScreenCTM().inverse());let best=null,m=85;for(const q of SL){const h=Math.hypot(q[1]-p.x,q[2]-p.y);if(h<m&&!S.fit.includes(q[0])){m=h;best=q[0]}}if(best)put(d.k,best)};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+$('tray').onkeydown=e=>{const b=e.target.closest('button');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick=b.dataset.k;cirDraw();$('tray').querySelector(`[data-k=${pick}]`).focus()}};
+
+/* ---------- PPE ---------- */
+const PPE={mata:'Cermin mata keselamatan',tangan:'Sarung tangan bengkel',baju:'Pakaian bengkel (coverall)',kaki:'Kasut keselamatan'};
+const RK=[['tangan','Memegang tiub yang baru dipotong, tepinya tajam dan bergerigis','Sarung tangan mengelakkan luka koyakan daripada tepi tajam dan gerigis.'],['kaki','Memindahkan silinder dan alat mekanikal yang berat','Kasut keselamatan melindungi jari kaki daripada impak alat atau batang kuprum yang jatuh.'],['mata','Melulas tiub dan melepaskan nitrogen bertekanan','Cermin mata menahan serpihan mikro kuprum dan hembusan kuat nitrogen.'],['baju','Mengendalikan tuas dan rahang alat pembentuk yang bergerak','Coverall yang kemas mengelakkan pakaian longgar tersangkut pada bahagian bergerak.']];
+let rk=0;
+function ppeDraw(){$('risk').innerHTML=NS(RK,(r,i)=>`<button data-i="${i}" aria-pressed="${i===rk}" class="${S.ppe.includes(r[0])&&i!==rk?'ok':''}">${r[1]}${S.ppe.includes(r[0])?`<br><b>${PPE[r[0]]}</b>`:''}</button>`);$('ppe').innerHTML=NS(Object.keys(PPE),k=>`<button data-k="${k}" class="${S.ppe.includes(k)?'ok':''}"><img src="img/${k}.jpg" alt="">${PPE[k]}</button>`)}
+$('risk').onclick=e=>{const b=e.target.closest('button');if(b){rk=+b.dataset.i;$('ppeFb').textContent='';ppeDraw()}};
+$('ppe').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=RK[rk];if(b.dataset.k===r[0]){if(!S.ppe.includes(r[0]))S.ppe.push(r[0]);save();fb('ppeFb',1,r[2]);const n=RK.findIndex(x=>!S.ppe.includes(x[0]));if(n>=0)rk=n;ppeDraw()}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),900);fb('ppeFb',0,'Fikirkan semula: bahagian badan mana yang paling terdedah dalam kerja ini?')}};
+
+/* ---------- kes ---------- */
+const KES=[
+['Pelanggan mahu guna tiub Jenis M untuk talian bahan pendingin.','Katanya lebih murah dan saiznya nampak sama. Apa jawapan anda?',['Boleh, asalkan disambung dengan kemas','Tidak boleh, dindingnya paling nipis dan terhad kepada paip air','Boleh, jika tiub dicat biru'],1,'Jenis M berdinding paling nipis. Untuk bahan pendingin, guna tiub ACR yang bersih, kering dan tahan tekanan.'],
+['Sambungan flare bocor walaupun nat sudah ketat.','Apabila dibuka, permukaan kon tiub tidak rata dan ada kesan calar. Apa punca paling mungkin?',['Gerigis tidak dilulas sebelum tiub dikembangkan','Tekanan nitrogen terlalu rendah','Tiub terlalu lembut'],0,'Gerigis yang tertinggal merosakkan permukaan kon, jadi nat ketat pun tidak dapat menutup rapat.'],
+['Tiub leper di bahagian bengkokan.','Aliran bahan pendingin tersekat. Apa yang sepatutnya digunakan?',['Playar kapit','Spanar boleh laras','Pembengkok tiub yang sepadan dengan OD tiub'],2,'Pembengkok menyokong tiub pada jejari yang tepat supaya bulatnya kekal.'],
+['Hujung tiub retak ketika dikembangkan.','Tiub itu diambil daripada batang lurus yang keras. Apa tindakan terbaik?',['Tekan kon dengan lebih perlahan sahaja','Ganti dengan tiub lembut (annealed)','Sapu buih sabun pada retakan'],1,'Tiub keras mudah retak jika terus dikembang atau digerumit. Tiub lembut boleh dibentuk tanpa haba tambahan.'],
+['Stor menghantar tiub "3/8 inci", tetapi nat kembang 3/8 inci tidak muat.','Vernier menunjukkan OD 12.70 mm. Apa yang berlaku?',['Vernier rosak','Nat kembang tersilap saiz','Stor menghantar paip air, bukan tiub ACR'],2,'Paip air 3/8 inci mempunyai OD 1/2 inci (12.70 mm). Tiub ACR 3/8 inci ber-OD 9.53 mm.'],
+['Buih besar muncul pada satu sambungan semasa ujian nitrogen.','Apa langkah pertama yang selamat?',['Lepaskan tekanan sistem dahulu','Terus ketatkan nat sekuat mungkin','Naikkan tekanan untuk memastikan'],0,'Jangan kerjakan sambungan yang bertekanan. Lepaskan tekanan, baiki, kemudian uji semula.'],
+['Silinder nitrogen habis. Rakan mencadangkan oksigen untuk ujian tekanan.','Apa keputusan anda?',['Setuju, kedua-duanya gas bertekanan','Setuju, jika tekanan dikurangkan','Bantah, oksigen boleh meletup apabila bertemu minyak'],2,'Hanya guna gas lengai seperti nitrogen dengan pengatur, dan baca label silinder sebelum menyambung.']];
+let kq=0;
+function kesDraw(){const k=KES[kq],d=kq in S.kes;$('kesN').innerHTML=NS(KES,(x,i)=>`<button data-i="${i}" aria-pressed="${i===kq}" class="${i in S.kes&&i!==kq?'ok':''}" aria-label="Kes ${i+1}">${i+1}</button>`);$('kesQ').textContent=k[0];$('kesS').textContent=k[1];$('kesO').innerHTML=NS(k[2],(o,i)=>`<button data-i="${i}" class="${d&&i===k[3]?'ok':''}">${o}</button>`);d?fb('kesFb',1,k[4]):$('kesFb').textContent='';$('kesX').textContent=kq===KN-1?'Ke pengesahan':'Kes seterusnya'}
+$('kesN').onclick=e=>{const b=e.target.closest('button');if(b){kq=+b.dataset.i;kesDraw()}};
+$('kesO').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.i===KES[kq][3]){S.kes[kq]=1;save();kesDraw()}else{b.className='no';fb('kesFb',0,'Kurang tepat. Bincang dengan rakan dan cuba lagi.')}};
+$('kesX').onclick=()=>kq<KN-1?(kq++,kesDraw()):go(cur+1);
+
+/* ---------- pengesahan ---------- */
+const CK=[['Bahan','Tiub ACR, bentuk lembut (annealed), OD disahkan dengan vernier: 3/8 inci.'],['Peralatan','Mata pemotong tajam, pembengkok licin, pengatur nitrogen dua tolok telah diuji.'],['Kelengkapan','Nat kembang, siku dan union sepadan dengan diameter tiub dan ada di stesen.'],['Keselamatan','PPE lengkap dipakai. Meja bersih daripada minyak, lembapan dan sisa gerigis.']];
+function ckDraw(){$('chk').innerHTML=NS(CK,(c,i)=>`<button data-i="${i}" aria-pressed="${S.cek.includes(i)}"><i></i><b>${c[0]}</b><span>${c[1]}</span></button>`)}
+$('chk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;S.cek=S.cek.includes(i)?S.cek.filter(x=>x!==i):[...S.cek,i];if(S.cek.length<4)S.sah=0;save();ckDraw()};
+let ink=0,pen=null;const cv=$('sig'),cx=cv.getContext('2d');
+function sigC(){const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width;cv.height=r.height;ink=0;cx.lineWidth=Math.max(3,r.height/45);cx.lineCap='round';cx.strokeStyle='#10283b'}
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+cv.onpointerdown=e=>{pen=pt(e);cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!pen)return;const p=pt(e);cx.beginPath();cx.moveTo(...pen);cx.lineTo(...p);cx.stroke();ink+=Math.hypot(p[0]-pen[0],p[1]-pen[1]);pen=p};cv.onpointerup=cv.onpointercancel=()=>pen=null;
+$('sigC').onclick=()=>{sigC();S.sah=0;save()};
+$('sah').onclick=()=>{const d=status(),miss=['Bahan','Peralatan','Kelengkapan','Keselamatan','Kes bengkel'].filter(k=>!d[k]);const m=miss.length?'Belum lengkap: '+miss.join(', ')+'.':S.cek.length<4?'Sahkan keempat-empat langkah senarai semak.':ink<40&&!S.sah?'Tandatangan diperlukan.':'';$('sahFb').textContent=m;if(!m){S.sah=1;save()}};
+shown.pengesahan=()=>{ckDraw();$('sahFb').textContent='';if(!ink)sigC()};
+
+function drawAll(){pick='';kq=0;rk=0;sq=S.urut?8:0;sz=0;op=30;for(const i of['useFb','lkFb','szFb','seqFb','fitFb','ppeFb'])$(i).textContent='';for(const b of $('lkQ').children)b.className='';useDraw();seqDraw();cirDraw();ppeDraw();kesDraw();ckDraw();sigC();status()}
+const boot=d=>{if(d&&Array.isArray(d.fit))Object.assign(S,d);drawAll();go(Math.max(0,SC.findIndex(s=>'#'+s[0]===location.hash)),0)};
+boot();
+}
+</script>
+</body>
+</html>
